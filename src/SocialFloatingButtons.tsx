@@ -29,42 +29,19 @@ const LINKS = [
   },
 ];
 
+const RISE_START = 0.3; // 페이지 열리고 몇 초 뒤에 올라오기 시작할지
+const RISE_GAP = 0.1;   // 버튼끼리 몇 초 간격으로 올라올지
+
 const css = `
 .dmb-wrap{position:fixed;right:18px;bottom:24px;z-index:79;display:flex;flex-direction:column;gap:10px}
 @media (max-width:1179px){.dmb-wrap{right:14px;bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
-.dmb-btn{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .2s ease,box-shadow .2s ease;text-decoration:none}
+.dmb-btn{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .2s ease,box-shadow .2s ease;text-decoration:none;animation:dmbRise .6s cubic-bezier(.22,1,.36,1) both}
 .dmb-btn:hover,.dmb-btn:focus-visible{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.24)}
 .dmb-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .dmb-btn img{width:100%;height:100%;object-fit:contain;padding:20%}
+@keyframes dmbRise{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
 @media (max-width:760px){.dmb-btn{width:46px;height:46px}}
-@media (prefers-reduced-motion:reduce){.dmb-btn{transition:none}}
+@media (prefers-reduced-motion:reduce){.dmb-btn{transition:none;animation:none}}
 `;
 
-export default function SocialFloatingButtons() {
-  return (
-    <>
-      <style>{css}</style>
-      <nav className="dmb-wrap" aria-label="드마리스 SNS 바로가기">
-        {LINKS.map((item) => (
-          <a
-            key={item.name}
-            className="dmb-btn"
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={item.name}
-            aria-label={`${item.name} (새 창)`}
-            style={{ background: CIRCLE_COLOR }}
-          >
-            <img
-              src={item.img}
-              alt=""
-              loading="lazy"
-              style={{ transform: `scale(${item.scale})` }}
-            />
-          </a>
-        ))}
-      </nav>
-    </>
-  );
-}
+export
