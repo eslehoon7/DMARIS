@@ -39,6 +39,7 @@ import {
   Info
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import SocialFloatingButtons from './SocialFloatingButtons';
 
 // Services Cards Specs
 const services = [
@@ -1716,6 +1717,7 @@ export default function App() {
           </div>
 
         </motion.div>
+       <SocialFloatingButtons />
       </footer>
         </>
       )}
