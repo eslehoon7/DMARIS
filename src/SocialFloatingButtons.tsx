@@ -7,21 +7,25 @@ const LINKS = [
     name: '드마리스 네이버 블로그',
     href: 'https://blog.naver.com/zoocjin99',
     img: 'https://firebasestorage.googleapis.com/v0/b/dmaris-932df.firebasestorage.app/o/dmaris_butten%2F%EB%84%A4%EC%9D%B4%EB%B2%84%EB%B8%94%EB%A1%9C%EA%B7%B8.png?alt=media&token=46e9a5e2-3c55-48a0-8cbd-1d00225c24e4',
+    scale: 1,
   },
   {
     name: '드마리스 인스타그램',
     href: 'https://www.instagram.com/dmarisbucheon/',
     img: 'https://firebasestorage.googleapis.com/v0/b/dmaris-932df.firebasestorage.app/o/dmaris_butten%2F%EC%9D%B8%EC%8A%A4%ED%83%80.png?alt=media&token=2c4fdeec-5eaf-4d77-878f-394c43922d0b',
+    scale: 1,
   },
   {
     name: '드마리스 네이버 카페',
     href: 'https://cafe.naver.com/032dmaris',
     img: 'https://firebasestorage.googleapis.com/v0/b/dmaris-932df.firebasestorage.app/o/dmaris_butten%2F%EB%84%A4%EC%9D%B4%EB%B2%84%EC%B9%B4%ED%8E%98.png?alt=media&token=683d9380-8ad6-431a-93d1-0997c0b83a11',
+    scale: 1.55, // 카페 로고만 1.55배 크게 (인스타 가로 크기와 맞춤)
   },
   {
     name: '드마리스 카카오톡',
     href: 'https://open.kakao.com/o/sh0aVE4h',
     img: 'https://firebasestorage.googleapis.com/v0/b/dmaris-932df.firebasestorage.app/o/dmaris_butten%2F%EC%B9%B4%ED%86%A1.png?alt=media&token=327b848d-c3b3-4cc1-bdb3-c3dc04e95d6c',
+    scale: 1,
   },
 ];
 
@@ -52,7 +56,12 @@ export default function SocialFloatingButtons() {
             aria-label={`${item.name} (새 창)`}
             style={{ background: CIRCLE_COLOR }}
           >
-            <img src={item.img} alt="" loading="lazy" />
+            <img
+              src={item.img}
+              alt=""
+              loading="lazy"
+              style={{ transform: `scale(${item.scale})` }}
+            />
           </a>
         ))}
       </nav>
