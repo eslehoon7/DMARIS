@@ -44,4 +44,34 @@ const css = `
 @media (prefers-reduced-motion:reduce){.dmb-btn{transition:none;animation:none}}
 `;
 
-export
+export default function SocialFloatingButtons() {
+  return (
+    <>
+      <style>{css}</style>
+      <nav className="dmb-wrap" aria-label="드마리스 SNS 바로가기">
+        {LINKS.map((item, index) => (
+          <a
+            key={item.name}
+            className="dmb-btn"
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={item.name}
+            aria-label={`${item.name} (새 창)`}
+            style={{
+              background: CIRCLE_COLOR,
+              animationDelay: `${RISE_START + (LINKS.length - 1 - index) * RISE_GAP}s`,
+            }}
+          >
+            <img
+              src={item.img}
+              alt=""
+              loading="lazy"
+              style={{ transform: `scale(${item.scale})` }}
+            />
+          </a>
+        ))}
+      </nav>
+    </>
+  );
+}
